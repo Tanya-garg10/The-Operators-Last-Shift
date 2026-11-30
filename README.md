@@ -1,139 +1,235 @@
-# The Operator's Last Shift — The Last Transmission
+# 📻 The Operator's Last Shift
+### The Last Transmission — Transmission #002
 
-> **"Static, distance, and one signal that still remembers the way back."**
+> *"Static, distance, and one signal that still remembers the way back"*
 
-An immersive haunted radio station 404 experience where visitors tune into a forgotten frequency, uncover the operator's final transmission, and discover their way back home. Built for the **haX.baby 404 Hackathon — Transmission #002**.
+**The station is still on air. The page isn't**
 
----
+The Operator's Last Shift transforms an ordinary 404 error into an immersive experience inside an abandoned radio broadcasting station.
 
-## Project Story
+Somewhere between static and silence, one forgotten frequency is still transmitting. Tune into 40.4 MHz, recover the operator's final broadcast, uncover hidden archive messages, and find your way home.
 
-A radio operator vanished during Station 04-A's final late-night broadcast. The archives were pulled offline, the tower went dark, and the station's directory routes disappeared. Yet whenever a visitor follows a dead or nonexistent link on the site, they stumble into the control room where the receiver is still powered on emergency cells—drifting at `39.8 MHz` and waiting for someone to tune it back to `40.4 MHz`.
+## 🌑 About the Project
 
----
+What if a missing webpage wasn't an error, but a forgotten radio transmission?
 
-## Hackathon Details
+Instead of displaying a conventional 404 screen, The Operator's Last Shift takes visitors into a mysterious analog radio station where the final broadcast is waiting to be discovered.
 
-- **Event:** haX.baby 404 Hackathon — Transmission #002
-- **Station ID:** `04-A`
-- **Target Carrier:** `40.4 MHz`
-- **Design Direction:** Abandoned analog broadcast console (`#12090c` blackout cabinet, `#241619` muted panel, `#f1e6d6` station lettering, `#ff5c61` recording ink, `#9dff7a` tuning phosphor)
+Visitors become signal operators, exploring an abandoned control room, tuning an old receiver, and recovering fragments of a mysterious final message.
 
----
+The experience combines atmospheric storytelling, interactive controls, analog-inspired visuals, and helpful navigation into one memorable error page.
 
-## Features
+## ✨ Features
 
-- **Genuine HTTP 404 Routing:** Nonexistent single-segment (`/nope`) and nested (`/deep/missing/route`) URLs return an actual HTTP `404` status code directly from the server, while `/` and all static assets return HTTP `200`.
-- **Interactive Vintage Analog Radio Receiver:** Built entirely with HTML, CSS, Canvas, and inline SVG—featuring a large illuminated frequency glass dial, fine `0.05 MHz` scale ticks, knurled rotary tuning knob, accessible `±0.1 MHz` buttons, keyboard arrow support, CRT carrier oscilloscope, analog VU strength meter, and magnetic tape deck reels.
-- **Typewriter Signal Recovery & Accessible Transcript:** Tuning from `39.8 MHz` to `40.4 MHz` locks the carrier, switches the status to `SIGNAL RECOVERED`, and reveals the operator's final broadcast via a cinematic typewriter effect with replay and reset controls, plus an immediate `Read Transcript` option.
-- **Secret Archive Discovery (`Archive 0404`):** Clicking the interactive `REC` recording indicator three times—or pressing the hidden `S` keyboard shortcut—reveals an uncatalogued red-ink tape log without blocking the primary recovery route.
-- **Frozen Station Clock, Transmission Log & Escape Route:** Features a station clock frozen at `03:17 AM`, broadcast counter, red `PAGE LOST` stamp, live transmission log showing the missing pathname/station ID/frequency/recovery status, and permanent `<a href="/">RETURN HOME</a>` links.
-- **Silent-by-Default Web Audio:** Audio starts muted (`Audio: Muted`). Only when explicitly enabled by the user does a subtle Web Audio API synthesizer generate soft static and a gentle `40.4 MHz` carrier tone.
-- **Atmospheric Details & Reduced Motion:** Includes subtle scanlines, inline film grain, lightweight dust particles, off-frequency interference, and full `prefers-reduced-motion` compatibility from `360px` mobile to `1440px` desktop.
+### 📡 Interactive Frequency Receiver
+- Functional analog frequency tuning dial.
+- Tune the receiver to the target frequency: 40.4 MHz.
+- Responsive signal strength visualization.
+- Keyboard and touch-friendly controls.
+- Signal recovery interaction.
 
----
+### 🎙️ The Final Transmission
+- Hidden broadcast message.
+- Cinematic message reveal.
+- Replay and reset interaction.
+- Recording status indicators.
 
-## Screenshots
+### 🔴 Secret Archive
+- Discover hidden station messages.
+- Explore mysterious recording fragments.
+- Unlock secrets through optional interactions.
 
-- **Control Room (404 Searching State — 39.8 MHz):** Receiver cabinet on `#12090c` blackout backdrop with noisy oscilloscope trace and unstable status indicator.
-- **Signal Recovered State (40.4 MHz):** Phosphor-lit dial lock, coherent sine waveform, active tape reels, and revealed final transmission buffer.
-- **Station 04-A Homepage (`/`):** Active HTTP 200 landing view with links to test missing routes.
+### 📟 Atmospheric Interface
+- Vintage radio station aesthetic.
+- Analog frequency scales.
+- Signal interference effects.
+- Recording indicators and technical readouts.
+- Subtle cinematic animations.
 
-*(Add captured deployment screenshots to `docs/screenshots/` before final submission if desired.)*
+### 🏠 Helpful Recovery
+- Clear Return Home navigation.
+- Displays the requested missing pathname.
+- Does not require completing the interaction to leave.
+- Works without browser history.
 
----
+### ♿ Accessibility & Performance
+- Responsive desktop and mobile layouts.
+- Keyboard navigation.
+- Visible focus states.
+- Reduced-motion support.
+- Silent-by-default experience.
+- Lightweight frontend implementation.
 
-## Tech Stack
+## 🎨 Design System
 
-- **Frontend:** React 19, TypeScript, Vite 8
-- **Styling:** Tailwind CSS v4 + custom analog instrument CSS (`src/styles/radio.css`)
-- **Icons:** `lucide-react`
-- **Server / HTTP 404 Delivery:** Express (`server.ts`) + Vercel static `404.html` fallback (`vercel.json`)
+The visual identity is inspired by abandoned broadcasting stations, analog receivers, and forgotten radio transmissions.
 
----
+| Color | Hex | Purpose |
+|---|---|---|
+| Blackout Cabinet | `#12090c` | Main background |
+| Station Lettering | `#f1e6d6` | Primary typography |
+| Recording Ink | `#ff5c61` | Warnings and indicators |
+| Tuning Phosphor | `#9dff7a` | Signal and frequency display |
+| Muted Panel | `#241619` | Interface surfaces |
 
-## Local Installation & Commands
+The interface uses atmospheric darkness, restrained red accents, phosphor-green signal indicators, and readable typography.
+
+## 🛠️ Tech Stack
+
+- React
+- Vite
+- JavaScript
+- CSS3
+- HTML5
+- SVG
+- Lucide React (if included in the implementation)
+
+The project is designed as a lightweight standalone frontend without requiring a backend for its core experience.
+
+## 📂 Project Structure
+
+```text
+The-Operators-Last-Shift/
+│
+├── public/
+│   └── favicon.svg
+│
+├── src/
+│   ├── components/
+│   │   ├── RadioConsole.jsx
+│   │   ├── FrequencyDial.jsx
+│   │   ├── TransmissionPanel.jsx
+│   │   ├── SignalVisualizer.jsx
+│   │   ├── SecretArchive.jsx
+│   │   └── RecoveryNavigation.jsx
+│   │
+│   ├── styles/
+│   │   ├── global.css
+│   │   ├── radio.css
+│   │   └── responsive.css
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (18 or later recommended)
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
 
 ```bash
-# Install dependencies
+git clone https://github.com/YOUR-USERNAME/The-Operators-Last-Shift.git
+```
+
+Navigate to the project:
+
+```bash
+cd The-Operators-Last-Shift
+```
+
+Install dependencies:
+
+```bash
 npm install
-
-# Run local development server (port 3000 with genuine HTTP 404s)
-npm run dev
-
-# Type-check
-npm run lint
-
-# Build production bundle (generates dist/index.html and dist/404.html)
-npm run build
-
-# Run production server locally
-npm start
 ```
 
----
-
-## Genuine HTTP 404 Routing Explanation
-
-Most single-page Vite apps configure a catch-all rewrite that serves `index.html` with `HTTP 200` for every URL—meaning missing pages return "soft 404s".
-
-This project prevents soft 404s in **both** runtime modes:
-
-1. **Node / Express Server (`server.ts`):**
-   - `GET /` serves `index.html` with **HTTP 200**.
-   - Static files (`/assets/*`, `/favicon.svg`) serve with **HTTP 200** (and missing asset files return plain **HTTP 404**).
-   - Any unregistered document route (`/nope`, `/deep/missing/route`, `/broadcast/last-shift`) serves the custom 404 HTML document with **`res.status(404)`** on direct load and reload.
-2. **Vercel Static Edge (`vercel.json` + `vite.config.ts`):**
-   - `vite.config.ts` copies `dist/index.html` into `dist/404.html` at build time with a dedicated 404 title.
-   - `vercel.json` intentionally omits any SPA `rewrites` catch-all to `/index.html`, so Vercel's edge network serves `/` with **HTTP 200** and automatically serves `dist/404.html` with **HTTP 404** for any missing single or nested path.
-
----
-
-## Deployment Instructions
-
-### Deploying to Vercel
-
-1. Push this repository to GitHub.
-2. Import the project in Vercel.
-3. Keep the build command (`npm run build`) and output directory (`dist`) from `vercel.json`.
-4. Deploy—no extra environment variables are required.
-
-### Deploying as a Node Service (Cloud Run / Render / Fly.io)
-
-1. Run `npm install && npm run build`.
-2. Start the server with `npm start` (`NODE_ENV=production node server.ts`).
-3. Ensure `PORT` is exposed (defaults to `3000`).
-
----
-
-## Testing Instructions
-
-Verify HTTP status codes directly after starting the production server or deploying:
+Start the development server:
 
 ```bash
-curl -I http://localhost:3000/
-curl -I http://localhost:3000/nope
-curl -I http://localhost:3000/deep/missing/route
+npm run dev
 ```
 
-Expected status codes:
-- `/` → `HTTP/1.1 200 OK`
-- `/nope` → `HTTP/1.1 404 Not Found`
-- `/deep/missing/route` → `HTTP/1.1 404 Not Found`
+Open the local URL displayed in your terminal.
 
-Also verify in browser DevTools:
-- Network → Doc tab shows `200` on `/` and `404` on missing URLs (and `200` on JS/CSS/SVG assets).
-- Keyboard-only navigation (`Tab`, `ArrowLeft`/`ArrowRight` on dial, `Enter` on buttons and `Return to Station`).
-- Responsive layout at `360px` and `1440px` with zero horizontal overflow.
+### Production Build
 
----
+```bash
+npm run build
+```
 
-## AI Tools Disclosure
+Preview the production build:
 
-This application was developed using Google AI Studio Build for scaffolding, component implementation, styling, and HTTP 404 server configuration.
+```bash
+npm run preview
+```
 
-## Third-Party Asset Credits
+## 🧪 HTTP 404 Verification
 
-- **Fonts:** [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed), [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) via Google Fonts.
-- **Icons:** [Lucide Icons](https://lucide.dev/) (`lucide-react`).
-- **Audio & Visuals:** All radio dial geometry, VU meters, oscilloscope traces, favicon SVG, and Web Audio API synthesis are procedurally rendered in-browser with no external media assets.
+The mandatory technical requirement is a genuine HTTP 404 response for missing URLs.
+
+Test the deployed website:
+
+```bash
+curl -I https://YOUR-DOMAIN.com/
+```
+
+Expected: `HTTP 200`
+
+Test a missing single-segment route:
+
+```bash
+curl -I https://YOUR-DOMAIN.com/nope
+```
+
+Expected: `HTTP 404`
+
+Test a nested missing route:
+
+```bash
+curl -I https://YOUR-DOMAIN.com/deep/missing/route
+```
+
+Expected: `HTTP 404`
+
+Also verify:
+- Homepage and existing pages.
+- CSS and JavaScript assets.
+- Favicon and fonts.
+- Direct navigation and page reload.
+- Browser DevTools → Network → Doc.
+- Mobile responsiveness.
+- Keyboard navigation.
+- Reduced-motion behavior.
+
+## 🤖 AI Disclosure
+
+AI assistance was used transparently during development.
+
+- **ChatGPT (OpenAI):** Concept development, creative direction, architecture planning, implementation prompts, accessibility planning, and QA guidance.
+- **Additional coding AI tools:** Add the actual tools used and describe their contributions before submission.
+
+All AI assistance is disclosed honestly.
+
+## 🎨 Credits & Assets
+
+- Original project concept and visual direction: The Operator's Last Shift.
+- Third-party libraries, fonts, icons, and external assets: List the actual resources used here with their respective licenses.
+- Custom interface elements: Created for this hackathon project.
+
+No uncredited third-party assets should be included.
+
+## 📡 The Final Message
+
+> "If you can hear this, the station is gone.
+>
+> But the way home is still open.
+>
+> I left the light on.
+>
+> Follow the signal."
+
+**Built with curiosity, creativity, and a little static**
+
+*The station may be gone. The signal remains*
+
