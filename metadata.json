@@ -1,0 +1,6 @@
+{
+  "name": "The Operator's Last Shift",
+  "description": "An immersive abandoned radio station 404 experience where visitors tune into a forgotten frequency, uncover the operator's final transmission, and find their way back home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

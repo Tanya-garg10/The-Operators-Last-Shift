@@ -1,0 +1,282 @@
+:root {
+  --bg-cabinet: #12090c;
+  --bg-panel: #241619;
+  --bg-recessed: #180d11;
+  --text-station: #f1e6d6;
+  --text-secondary: #b9a99c;
+  --accent-recording: #ff5c61;
+  --accent-phosphor: #9dff7a;
+  --hairline: rgba(241, 230, 214, 0.14);
+  --hairline-strong: rgba(241, 230, 214, 0.24);
+}
+
+html,
+body {
+  background-color: var(--bg-cabinet);
+  color: var(--text-station);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark control-room vignette & atmospheric grain without loud clutter */
+.station-backdrop {
+  background-color: #12090c;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(62, 32, 39, 0.42) 0%, rgba(18, 9, 12, 0) 70%),
+    linear-gradient(180deg, rgba(36, 22, 25, 0.28) 0%, rgba(18, 9, 12, 0.96) 100%);
+}
+
+/* Brushed dark steel & bakelite chassis */
+.radio-chassis {
+  background: linear-gradient(180deg, #2a1a1e 0%, #241619 35%, #1c1013 100%);
+  border: 1px solid rgba(241, 230, 214, 0.18);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(241, 230, 214, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Recessed anodized instrument bezel */
+.instrument-recess {
+  background: linear-gradient(180deg, #10070a 0%, #170c10 100%);
+  border: 1px solid rgba(241, 230, 214, 0.14);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(241, 230, 214, 0.06);
+}
+
+/* Illuminated analog glass scale */
+.dial-glass {
+  background:
+    radial-gradient(ellipse 90% 110% at 50% 50%, rgba(157, 255, 122, 0.09) 0%, rgba(18, 9, 12, 0.94) 76%),
+    linear-gradient(180deg, rgba(241, 230, 214, 0.06) 0%, rgba(241, 230, 214, 0) 42%, rgba(0, 0, 0, 0.45) 100%);
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(241, 230, 214, 0.14);
+}
+
+.dial-glass-locked {
+  background:
+    radial-gradient(ellipse 85% 115% at 50% 50%, rgba(157, 255, 122, 0.16) 0%, rgba(18, 9, 12, 0.94) 75%),
+    linear-gradient(180deg, rgba(241, 230, 214, 0.07) 0%, rgba(241, 230, 214, 0) 44%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Tactile slotted speaker grille */
+.speaker-grille {
+  background-color: #13090c;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(241, 230, 214, 0.07) 0px,
+    rgba(241, 230, 214, 0.07) 2px,
+    rgba(0, 0, 0, 0.82) 2px,
+    rgba(0, 0, 0, 0.82) 7px
+  );
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.85);
+}
+
+/* Knurled rotary dial knob */
+.rotary-knob {
+  background: radial-gradient(circle at 35% 30%, #3a272c 0%, #231519 60%, #140b0e 100%);
+  border: 1px solid rgba(241, 230, 214, 0.22);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(241, 230, 214, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle CRT scanline texture for the signal oscilloscope */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Handwritten red ink recording note accent */
+.recording-annotation {
+  color: #ff5c61;
+  font-family: 'IBM Plex Mono', monospace;
+  font-style: italic;
+}
+
+/* Gentle standby recording flicker when searching */
+@keyframes rec-standby-flicker {
+  0%, 44% {
+    opacity: 0.94;
+  }
+  45%, 47% {
+    opacity: 0.35;
+  }
+  48%, 74% {
+    opacity: 0.88;
+  }
+  75%, 100% {
+    opacity: 0.24;
+  }
+}
+
+.rec-standby-led {
+  animation: rec-standby-flicker 3.2s steps(2, end) infinite;
+}
+
+/* Subtle film grain overlay (inline SVG data URI, zero external network dependency) */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Subtle ambient CRT scanlines across control-room viewport */
+.ambient-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.35;
+}
+
+/* Lightweight floating dust particles (compositor-only transform & opacity) */
+@keyframes dust-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0);
+    opacity: 0.42;
+  }
+}
+
+@keyframes dust-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(-22px, -36px, 0);
+    opacity: 0.36;
+  }
+}
+
+.dust-mote-a {
+  animation: dust-drift-a 16s ease-in-out infinite;
+}
+
+.dust-mote-b {
+  animation: dust-drift-b 21s ease-in-out infinite;
+}
+
+/* Restrained signal interference jitter when off-frequency */
+@keyframes signal-jitter {
+  0%, 92%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  94% {
+    transform: translate3d(-1px, 0, 0);
+    opacity: 0.86;
+  }
+  97% {
+    transform: translate3d(1px, 0, 0);
+    opacity: 0.94;
+  }
+}
+
+.signal-interference {
+  animation: signal-jitter 2.8s steps(2, end) infinite;
+}
+
+/* Typewriter caret */
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 0.9em;
+  vertical-align: -0.1em;
+  margin-left: 2px;
+  background-color: #9dff7a;
+  animation: caret-blink 0.9s steps(2, end) infinite;
+}
+
+/* Red rubber ink stamp */
+.page-lost-stamp {
+  border: 2px solid rgba(255, 92, 97, 0.82);
+  color: #ff5c61;
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 97, 0.22);
+  transform: rotate(-2.5deg);
+}
+
+/* Subtle tape reel spin when playing/recovered */
+@keyframes reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tape-reel-spinning {
+  animation: reel-spin 9s linear infinite;
+}
+
+@keyframes transmission-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.transmission-reveal {
+  animation: transmission-fade-in 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-standby-led,
+  .tape-reel-spinning,
+  .transmission-reveal,
+  .dust-mote-a,
+  .dust-mote-b,
+  .signal-interference,
+  .typewriter-caret {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .dust-mote-a,
+  .dust-mote-b {
+    opacity: 0.16 !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
